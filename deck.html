@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ember — pitch deck</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Instrument+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --paper: #faf6ef; --paper-2: #f3ebdd;
+        --surface: #fffdfa;
+        --ink: #262019; --ink-2: #6e655a; --ink-3: #968d82;
+        --clay: #bf5836; --clay-deep: #a5472a; --clay-tint: #f5e6dd; --clay-tint-2: #eed8cc;
+        --slate: #5c6580; --slate-tint: #eaecf2;
+        --teal: #3f8c80; --rose: #b06a86;
+        --border: #ece3d4;
+        --serif: "Fraunces", Georgia, serif;
+        --sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { height: 100%; }
+      body {
+        font-family: var(--sans);
+        color: var(--ink);
+        background:
+          radial-gradient(900px 520px at 86% -8%, rgba(191, 88, 54, 0.08), transparent 60%),
+          radial-gradient(760px 520px at 6% 4%, rgba(92, 101, 128, 0.05), transparent 58%),
+          linear-gradient(180deg, var(--paper), var(--paper-2));
+        overflow: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .deck { height: 100vh; width: 100vw; position: relative; }
+      .slide {
+        position: absolute; inset: 0;
+        display: none;
+        flex-direction: column; justify-content: center;
+        padding: 7vh 9vw 11vh;
+        opacity: 0;
+      }
+      .slide.active { display: flex; animation: fade 0.5s ease both; }
+      @keyframes fade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+      .slide.active .stagger > * { animation: up 0.6s cubic-bezier(0.22,1,0.36,1) both; }
+      .slide.active .stagger > *:nth-child(2) { animation-delay: 0.07s; }
+      .slide.active .stagger > *:nth-child(3) { animation-delay: 0.14s; }
+      .slide.active .stagger > *:nth-child(4) { animation-delay: 0.21s; }
+      .slide.active .stagger > *:nth-child(5) { animation-delay: 0.28s; }
+      @keyframes up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+      .eyebrow {
+        font-size: 0.95rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+        color: var(--clay-deep); margin-bottom: 1.6rem;
+      }
+      h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(3rem, 9vw, 7rem); letter-spacing: -0.02em; line-height: 0.98; }
+      h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(2.1rem, 5.4vw, 4rem); letter-spacing: -0.015em; line-height: 1.05; max-width: 18ch; }
+      h2 .accent { color: var(--clay); font-style: italic; }
+      .lead { font-size: clamp(1.1rem, 1.8vw, 1.5rem); line-height: 1.5; color: var(--ink-2); max-width: 40ch; margin-top: 1.8rem; }
+      .lead.serif { font-family: var(--serif); font-size: clamp(1.4rem, 2.4vw, 2.1rem); color: var(--ink); font-style: italic; max-width: 26ch; }
+
+      .orb {
+        width: 64px; height: 64px; border-radius: 50%; margin-bottom: 2rem;
+        background: radial-gradient(circle at 32% 28%, #f1cba6, var(--clay) 58%, var(--clay-deep));
+        box-shadow: 0 10px 30px rgba(191, 88, 54, 0.4), inset 0 2px 3px rgba(255, 240, 225, 0.6);
+      }
+      .orb.sm { width: 40px; height: 40px; margin-bottom: 1.4rem; }
+
+      .footnote { font-size: 1rem; color: var(--ink-3); margin-top: 2.4rem; }
+      .footnote b { color: var(--clay-deep); font-weight: 600; }
+
+      .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2.2rem; max-width: 980px; }
+      .card {
+        background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+        padding: 1.6rem 1.7rem; box-shadow: 0 10px 30px rgba(70,50,28,0.05);
+      }
+      .card.on { border-color: var(--clay-tint-2); background: var(--clay-tint); }
+      .card .tag { font-size: 0.82rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.9rem; }
+      .card.on .tag { color: var(--clay-deep); }
+      .card.off .tag { color: var(--slate); }
+      .card .quote { font-family: var(--serif); font-size: 1.18rem; line-height: 1.45; color: var(--ink); }
+      .card .verdict { margin-top: 1rem; font-weight: 600; font-size: 1.05rem; }
+      .card.on .verdict { color: var(--clay-deep); }
+      .card.off .verdict { color: var(--ink-3); }
+
+      .flow { display: flex; align-items: stretch; gap: 0.8rem; margin-top: 2.4rem; flex-wrap: wrap; max-width: 1000px; }
+      .step {
+        flex: 1 1 0; min-width: 150px;
+        background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.2rem 1.2rem;
+      }
+      .step .n { font-family: var(--serif); font-size: 1.3rem; color: var(--clay); }
+      .step .t { font-weight: 600; margin: 0.4rem 0 0.3rem; font-size: 1.05rem; }
+      .step .d { font-size: 0.92rem; color: var(--ink-2); line-height: 1.4; }
+      .arrow { align-self: center; color: var(--clay); font-size: 1.4rem; }
+
+      .chips { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2rem; max-width: 760px; }
+      .chip {
+        font-size: 0.95rem; font-weight: 500; padding: 0.45rem 0.95rem; border-radius: 999px;
+        background: var(--surface); border: 1px solid var(--border); color: var(--ink-2);
+      }
+      .chip.ok { background: var(--clay-tint); border-color: var(--clay-tint-2); color: var(--clay-deep); font-weight: 600; }
+      .chip.tech { background: var(--slate-tint); border-color: transparent; color: var(--slate); }
+
+      .big3 { display: flex; gap: 2.6rem; margin-top: 2rem; flex-wrap: wrap; }
+      .big3 .w { font-family: var(--serif); font-size: clamp(1.8rem, 3.4vw, 2.8rem); color: var(--clay); font-style: italic; }
+
+      /* chrome */
+      .brand { position: fixed; left: 9vw; bottom: 5vh; font-weight: 600; font-size: 0.95rem; color: var(--ink-3); letter-spacing: 0.02em; display: flex; align-items: center; gap: 0.5rem; }
+      .brand .dot { width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 32% 28%, #f1cba6, var(--clay) 60%, var(--clay-deep)); }
+      .counter { position: fixed; right: 9vw; bottom: 5vh; font-size: 0.92rem; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+      .progress { position: fixed; left: 0; bottom: 0; height: 4px; background: var(--clay); transition: width 0.4s cubic-bezier(0.22,1,0.36,1); }
+      .hint { position: fixed; right: 9vw; top: 5vh; font-size: 0.82rem; color: var(--ink-3); opacity: 0.8; }
+
+      /* Print → PDF: every slide on its own landscape page (Cmd+P, enable Background graphics). */
+      @page { size: landscape; margin: 0; }
+      @media print {
+        body { overflow: visible; background: var(--paper); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .deck { height: auto; }
+        .slide {
+          display: flex !important; opacity: 1 !important;
+          position: relative; inset: auto; height: 100vh; width: 100vw;
+          page-break-after: always; break-after: page; animation: none !important;
+        }
+        .slide:last-child { page-break-after: auto; break-after: auto; }
+        .slide .stagger > * { animation: none !important; opacity: 1 !important; transform: none !important; }
+        .brand, .counter, .hint, .progress { display: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="deck" id="deck">
+      <!-- 1 — Title -->
+      <section class="slide">
+        <div class="stagger">
+          <div class="orb"></div>
+          <h1>Ember</h1>
+          <p class="lead serif" style="margin-top:1.6rem">A journal that remembers — and notices what you can't.</p>
+          <p class="footnote">Built on <b>HydraDB</b> · Agents You Love Hackathon</p>
+        </div>
+      </section>
+
+      <!-- 2 — Problem -->
+      <section class="slide">
+        <div class="stagger">
+          <div class="eyebrow">The problem</div>
+          <h2>AI forgets you the <span class="accent">moment</span> you close the tab.</h2>
+          <p class="lead">Every session starts from zero. Helpful, then amnesiac. The theme this year says it plainly: context over amnesia.</p>
+        </div>
+      </section>
+
+      <!-- 3 — Meet Ember -->
+      <section class="slide">
+        <div class="stagger">
+          <div class="eyebrow">Meet Ember</div>
+          <h2>A nightly companion that actually <span class="accent">remembers</span> your inner life.</h2>
+          <p class="lead">You write a line about your day. Ember remembers every entry, notices the patterns you can't, and reflects them back.</p>
+        </div>
+      </section>
+
+      <!-- 4 — The moment -->
+      <section class="slide">
+        <div class="stagger" style="width:100%">
+          <div class="eyebrow">The moment</div>
+          <h2 style="max-width:24ch">Same entry. One toggle.</h2>
+          <div class="cols">
+            <div class="card on">
+              <div class="tag">Memory ON</div>
+              <div class="quote">"It's the 4th Sunday you've dreaded the week. You've stopped running. You keep meaning to call Mara."</div>
+              <div class="verdict">→ It knows you.</div>
+            </div>
+            <div class="card off">
+              <div class="tag">Memory OFF</div>
+              <div class="quote">"Thank you for writing tonight. That sounds like a lot to carry."</div>
+              <div class="verdict">→ A kind stranger.</div>
+            </div>
+          </div>
+          <p class="footnote">The records never move — Ember just stops reading them.</p>
+        </div>
+      </section>
+
+      <!-- 5 — How it works -->
+      <section class="slide">
+        <div class="stagger" style="width:100%">
+          <div class="eyebrow">How it works</div>
+          <h2 style="max-width:26ch">Memory is decided by code, not the model.</h2>
+          <div class="flow">
+            <div class="step"><div class="n">01</div><div class="t">You write</div><div class="d">A nightly journal entry.</div></div>
+            <div class="arrow">→</div>
+            <div class="step"><div class="n">02</div><div class="t">Engine selects</div><div class="d">Deterministic: which memories matter.</div></div>
+            <div class="arrow">→</div>
+            <div class="step"><div class="n">03</div><div class="t">HydraDB</div><div class="d">Persists every entry, recalls by meaning.</div></div>
+            <div class="arrow">→</div>
+            <div class="step"><div class="n">04</div><div class="t">Ember reflects</div><div class="d">The LLM only re-voices the truth.</div></div>
+          </div>
+          <p class="footnote">The LLM never decides what's remembered — so the memory beat <b>can't misfire on stage.</b></p>
+        </div>
+      </section>
+
+      <!-- 6 — HydraDB -->
+      <section class="slide">
+        <div class="stagger">
+          <div class="eyebrow">Memory is the mechanic</div>
+          <h2>Delete HydraDB and there is <span class="accent">no product.</span></h2>
+          <p class="lead">Every entry → <code>/context/ingest</code>. Every reflection → <code>/query</code> semantic recall. Not a notes file bolted onto a chatbot — the memory <i>is</i> the agent.</p>
+          <p class="footnote">Proven live with our key: ingest <b>3/3</b>, query ranked by relevance.</p>
+        </div>
+      </section>
+
+      <!-- 7 — Why people love it -->
+      <section class="slide">
+        <div class="stagger">
+          <div class="eyebrow">Agents people actually want to use</div>
+          <div class="big3"><span class="w">Useful.</span><span class="w">Personal.</span><span class="w">Delightful.</span></div>
+          <p class="lead">Something you'd open every night — and it's useless without its memory. That's the exact bar this hackathon set.</p>
+        </div>
+      </section>
+
+      <!-- 8 — Design -->
+      <section class="slide">
+        <div class="stagger">
+          <div class="eyebrow">Design</div>
+          <h2>Your words, set as <span class="accent">writing.</span></h2>
+          <p class="lead">Editorial-warm: a serif voice, warm paper, one clay ember. Calm and premium — a journal you'd actually want to keep, not a clinical mood-tracker.</p>
+        </div>
+      </section>
+
+      <!-- 9 — What's real -->
+      <section class="slide">
+        <div class="stagger">
+          <div class="eyebrow">What's real</div>
+          <h2 style="max-width:24ch">Runs with zero keys. HydraDB live with one.</h2>
+          <div class="chips">
+            <span class="chip ok">typecheck ✓</span>
+            <span class="chip ok">19 smoke tests ✓</span>
+            <span class="chip ok">production build ✓</span>
+            <span class="chip ok">live HydraDB recall ✓</span>
+          </div>
+          <div class="chips">
+            <span class="chip tech">TypeScript</span>
+            <span class="chip tech">React</span>
+            <span class="chip tech">Node · Express</span>
+            <span class="chip tech">HydraDB</span>
+            <span class="chip tech">Claude</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10 — Close -->
+      <section class="slide">
+        <div class="stagger">
+          <div class="orb"></div>
+          <h1 style="font-size:clamp(2.6rem,7vw,5.4rem)">A journal that<br />remembers.</h1>
+          <p class="lead serif" style="margin-top:1.4rem">Context over amnesia.</p>
+          <p class="footnote"><b>Ember</b> · built on HydraDB</p>
+        </div>
+      </section>
+    </div>
+
+    <div class="brand"><span class="dot"></span> Ember</div>
+    <div class="counter" id="counter">01 / 10</div>
+    <div class="hint" id="hint">← → to navigate</div>
+    <div class="progress" id="progress"></div>
+
+    <script>
+      const slides = [...document.querySelectorAll(".slide")];
+      let i = 0;
+      const counter = document.getElementById("counter");
+      const progress = document.getElementById("progress");
+      const hint = document.getElementById("hint");
+      function show(n) {
+        i = Math.max(0, Math.min(slides.length - 1, n));
+        slides.forEach((s, k) => s.classList.toggle("active", k === i));
+        counter.textContent = String(i + 1).padStart(2, "0") + " / " + String(slides.length).padStart(2, "0");
+        progress.style.width = ((i + 1) / slides.length) * 100 + "%";
+        if (i > 0) hint.style.display = "none";
+      }
+      function next() { show(i + 1); }
+      function prev() { show(i - 1); }
+      document.addEventListener("keydown", (e) => {
+        if (["ArrowRight", "ArrowDown", " ", "PageDown"].includes(e.key)) { e.preventDefault(); next(); }
+        else if (["ArrowLeft", "ArrowUp", "PageUp"].includes(e.key)) { e.preventDefault(); prev(); }
+        else if (e.key === "Home") show(0);
+        else if (e.key === "End") show(slides.length - 1);
+      });
+      document.getElementById("deck").addEventListener("click", (e) => {
+        if (e.clientX < window.innerWidth * 0.28) prev(); else next();
+      });
+      // jump to a slide via #N
+      const h = parseInt(location.hash.replace("#", ""), 10);
+      show(Number.isFinite(h) && h >= 1 ? h - 1 : 0);
+    </script>
+  </body>
+</html>

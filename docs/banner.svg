@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 380" width="1280" height="380" role="img" aria-label="Ember — a journal that remembers">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbf7f0"/>
+      <stop offset="1" stop-color="#f2e9da"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.85" cy="0.0" r="0.7">
+      <stop offset="0" stop-color="#bf5836" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#bf5836" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb" cx="0.34" cy="0.30" r="0.85">
+      <stop offset="0" stop-color="#f4cfa8"/>
+      <stop offset="0.55" stop-color="#c25c3a"/>
+      <stop offset="1" stop-color="#a5472a"/>
+    </radialGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#bf5836" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="380" fill="url(#paper)"/>
+  <rect width="1280" height="380" fill="url(#glow)"/>
+
+  <!-- ember orb -->
+  <circle cx="150" cy="150" r="46" fill="url(#orb)" filter="url(#soft)"/>
+
+  <!-- wordmark -->
+  <text x="226" y="178" font-family="Georgia, 'Times New Roman', serif" font-size="104" font-weight="500" fill="#262019" letter-spacing="-2">Ember</text>
+
+  <!-- tagline -->
+  <text x="230" y="228" font-family="Georgia, serif" font-style="italic" font-size="30" fill="#6e655a">A journal that remembers — and notices what you can&#39;t.</text>
+
+  <!-- accent rule -->
+  <rect x="230" y="258" width="86" height="4" rx="2" fill="#bf5836"/>
+
+  <!-- footer line -->
+  <text x="230" y="300" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="19" letter-spacing="0.5" fill="#968d82">Built on <tspan fill="#a5472a" font-weight="600">HydraDB</tspan>  ·  an AI agent that remembers your inner life  ·  Agents You Love</text>
+</svg>
